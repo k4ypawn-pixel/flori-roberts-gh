@@ -1,0 +1,3066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ColorMeBeautiful.gh — Official Flori Roberts Ghana Storefront</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & LUXURY EDITORIAL THEME (100% SELF-CONTAINED CSS)
+       ========================================================================== */
+    :root {
+      --espresso: #1E1611;
+      --charcoal: #2E231C;
+      --gold: #C59B48;
+      --gold-dark: #9D7628;
+      --terracotta: #A85A38;
+      --ivory: #FAF7F2;
+      --sand: #F2ECE3;
+      --card-bg: #FFFFFF;
+      --border: rgba(30, 22, 17, 0.11);
+      --text-muted: rgba(30, 22, 17, 0.65);
+      --whatsapp: #25D366;
+      --whatsapp-dark: #1DB954;
+      --danger: #B91C1C;
+      --success: #047857;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-pill: 9999px;
+      --shadow-sm: 0 2px 8px rgba(30, 22, 17, 0.05);
+      --shadow-md: 0 8px 24px rgba(30, 22, 17, 0.09);
+      --shadow-lg: 0 20px 45px rgba(30, 22, 17, 0.22);
+      --font-serif: Georgia, "Times New Roman", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--ivory);
+      color: var(--espresso);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* ==========================================================================
+       2. TOP BAR & STICKY HEADER
+       ========================================================================== */
+    .announcement-bar {
+      background: var(--espresso);
+      color: var(--ivory);
+      text-align: center;
+      font-size: 12px;
+      padding: 8px 16px;
+      border-bottom: 1px solid rgba(197, 155, 72, 0.3);
+      letter-spacing: 0.02em;
+    }
+    .announcement-bar strong {
+      color: var(--gold);
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(250, 247, 242, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 72px;
+      padding: 10px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--espresso);
+      shrink: 0;
+    }
+
+    .brand-monogram {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--espresso);
+      color: var(--gold);
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .brand-title span {
+      color: var(--gold);
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .search-wrap {
+      flex: 1;
+      min-width: 240px;
+      max-width: 440px;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 16px 10px 38px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      font-size: 13.5px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(197, 155, 72, 0.18);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-manage {
+      background: var(--sand);
+      color: var(--espresso);
+      border: 1px solid rgba(197, 155, 72, 0.45);
+    }
+    .btn-manage:hover {
+      background: var(--gold);
+      color: var(--espresso);
+    }
+
+    .btn-primary {
+      background: var(--espresso);
+      color: var(--ivory);
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-primary:hover {
+      background: var(--charcoal);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--espresso);
+    }
+    .btn-gold:hover {
+      background: #D4AC57;
+    }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: #0D1F12;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(37, 211, 102, 0.28);
+    }
+    .btn-whatsapp:hover {
+      background: var(--whatsapp-dark);
+    }
+
+    .badge-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: var(--radius-pill);
+      background: var(--gold);
+      color: var(--espresso);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       3. HERO & HOW-TO-MANAGE HELPER BANNER
+       ========================================================================== */
+    .hero {
+      background: linear-gradient(135deg, #1E1611 0%, #332319 65%, #4A3122 100%);
+      color: var(--ivory);
+      padding: 36px 0;
+      border-bottom: 1px solid rgba(197, 155, 72, 0.3);
+    }
+
+    .hero-grid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .hero-content {
+      max-width: 640px;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(197, 155, 72, 0.16);
+      border: 1px solid rgba(197, 155, 72, 0.4);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(26px, 4vw, 40px);
+      line-height: 1.15;
+      font-weight: 700;
+    }
+    .hero h1 em {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .hero p {
+      margin-top: 12px;
+      font-size: 14.5px;
+      color: rgba(250, 247, 242, 0.82);
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .hero-pill {
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot-green {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--whatsapp);
+    }
+    .dot-gold {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .owner-tip-card {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(197, 155, 72, 0.35);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      max-width: 360px;
+      font-size: 12.5px;
+    }
+    .owner-tip-card h3 {
+      color: var(--gold);
+      font-size: 13px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .owner-tip-card p {
+      margin-top: 0;
+      font-size: 12.5px;
+      color: rgba(250, 247, 242, 0.85);
+      line-height: 1.45;
+    }
+
+    /* ==========================================================================
+       4. FILTER BAR & PRODUCT GRID
+       ========================================================================== */
+    .filter-bar {
+      background: var(--ivory);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+
+    .filter-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .pill-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .cat-pill {
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      background: #FFFFFF;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      transition: all 0.2s;
+    }
+    .cat-pill:hover {
+      color: var(--espresso);
+      background: var(--sand);
+    }
+    .cat-pill.active {
+      background: var(--espresso);
+      color: var(--ivory);
+      border-color: var(--espresso);
+    }
+
+    .sub-pill-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(30, 22, 17, 0.06);
+    }
+
+    .sub-pill {
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      color: var(--text-muted);
+      background: transparent;
+      transition: all 0.15s;
+    }
+    .sub-pill:hover {
+      background: var(--sand);
+      color: var(--espresso);
+    }
+    .sub-pill.active {
+      background: rgba(197, 155, 72, 0.24);
+      color: var(--espresso);
+      border: 1px solid rgba(197, 155, 72, 0.55);
+    }
+
+    .results-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .results-meta strong {
+      color: var(--espresso);
+    }
+
+    .main-section {
+      flex: 1;
+      padding: 28px 0 48px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 22px;
+    }
+
+    .product-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+    .product-card.sold-out {
+      opacity: 0.72;
+    }
+
+    /* Visual Compact / Luxury Card Header */
+    .card-visual {
+      height: 195px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: var(--ivory);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-visual-img {
+      width: 100%;
+      height: 195px;
+      object-fit: cover;
+      display: block;
+      background: var(--sand);
+    }
+
+    .visual-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      z-index: 2;
+    }
+
+    .visual-line {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .visual-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .sku-pill {
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(197, 155, 72, 0.45);
+      color: var(--gold);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .tag-pill {
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--ivory);
+      color: var(--espresso);
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .visual-center {
+      z-index: 2;
+      margin: auto 0;
+    }
+
+    .visual-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.2;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    }
+
+    .visual-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 11.5px;
+      z-index: 2;
+    }
+
+    .active-shade-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(0, 0, 0, 0.36);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      max-width: 65%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .swatch-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      flex-shrink: 0;
+    }
+
+    /* Card Body */
+    .card-body {
+      padding: 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-family: var(--font-serif);
+      font-size: 17.5px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .sold-out-badge {
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: #FEE2E2;
+      color: var(--danger);
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+
+    .shade-section {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .shade-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    .shade-label {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .shade-value {
+      font-weight: 700;
+      color: var(--espresso);
+      text-align: right;
+    }
+
+    .shade-sku-inline {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--gold-dark);
+      font-size: 11px;
+      margin-left: 4px;
+    }
+
+    .swatch-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .swatch-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(0, 0, 0, 0.18);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .swatch-btn:hover {
+      transform: scale(1.14);
+    }
+    .swatch-btn.selected {
+      transform: scale(1.15);
+      box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px var(--espresso);
+    }
+
+    .card-footer {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .price-label {
+      display: block;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .price-amount {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--espresso);
+    }
+
+    .btn-add {
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      background: var(--espresso);
+      color: var(--ivory);
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-add:hover:not(:disabled) {
+      background: var(--charcoal);
+    }
+    .btn-add:disabled {
+      background: #E5E7EB;
+      color: #9CA3AF;
+      cursor: not-allowed;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 48px 20px;
+    }
+    .empty-state h3 {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      margin-bottom: 6px;
+    }
+    .empty-state p {
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 420px;
+      margin: 0 auto 18px;
+    }
+
+    /* ==========================================================================
+       5. SLIDE-OVER SHOPPING BAG & WHATSAPP CHECKOUT DRAWER
+       ========================================================================== */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 22, 17, 0.58);
+      backdrop-filter: blur(3px);
+      z-index: 40;
+      display: none;
+    }
+    .backdrop.open {
+      display: block;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: 480px;
+      background: var(--ivory);
+      z-index: 50;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      background: var(--espresso);
+      color: var(--ivory);
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(197, 155, 72, 0.3);
+    }
+    .drawer-header h2 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+    }
+    .drawer-header p {
+      font-size: 12px;
+      color: rgba(250, 247, 242, 0.72);
+    }
+
+    .close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      color: var(--ivory);
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .close-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .cart-item {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cart-item-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .cart-item-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 14.5px;
+    }
+
+    .cart-item-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .cart-item-price {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--gold-dark);
+      margin-top: 4px;
+    }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      background: var(--ivory);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+    }
+    .qty-stepper button {
+      width: 28px;
+      height: 28px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .qty-stepper span {
+      padding: 0 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .form-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .form-card h3 {
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 480px) {
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--espresso);
+      margin-bottom: 4px;
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--ivory);
+      font-size: 13px;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      background: #FFFFFF;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .checkbox-row input {
+      margin-top: 2px;
+      accent-color: var(--espresso);
+    }
+
+    .drawer-footer {
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .totals-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .totals-line.grand {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--espresso);
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .totals-line.grand span:last-child {
+      color: var(--gold-dark);
+    }
+
+    .drawer-secondary-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .drawer-secondary-actions button {
+      flex: 1;
+      padding: 8px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--sand);
+    }
+    .drawer-secondary-actions button.clear-btn {
+      flex: 0 0 auto;
+      background: #FEE2E2;
+      color: var(--danger);
+    }
+
+    /* ==========================================================================
+       6. BUILT-IN CATALOGUE MANAGER MODAL
+       ========================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(30, 22, 17, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--ivory);
+      width: 100%;
+      max-width: 960px;
+      max-height: 92vh;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(197, 155, 72, 0.45);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      background: var(--espresso);
+      color: var(--ivory);
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(197, 155, 72, 0.3);
+    }
+    .modal-header h2 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+    }
+    .modal-header p {
+      font-size: 12px;
+      color: rgba(250, 247, 242, 0.75);
+    }
+
+    .modal-body {
+      padding: 20px 22px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .manager-guide {
+      background: #FFFBEB;
+      border: 1px solid rgba(197, 155, 72, 0.55);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-size: 12.5px;
+      color: var(--espresso);
+    }
+    .manager-guide strong {
+      color: var(--gold-dark);
+    }
+
+    .manager-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .manager-tools-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tool-btn {
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 700;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .tool-btn:hover {
+      background: var(--sand);
+    }
+    .tool-btn.highlight {
+      background: var(--espresso);
+      color: var(--gold);
+      border-color: var(--espresso);
+    }
+    .tool-btn.danger {
+      background: #FEE2E2;
+      color: var(--danger);
+      border-color: #FECACA;
+    }
+
+    .manager-row {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .manager-row-info {
+      flex: 1;
+      min-width: 240px;
+    }
+    .manager-row-title {
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .manager-row-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .manager-row-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .price-edit-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--ivory);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .price-edit-box input {
+      width: 68px;
+      border: none;
+      background: transparent;
+      font-weight: 800;
+      font-size: 13px;
+    }
+    .price-edit-box input:focus {
+      outline: none;
+    }
+
+    .stock-toggle {
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .stock-toggle.in {
+      background: #D1FAE5;
+      color: var(--success);
+    }
+    .stock-toggle.out {
+      background: #FEE2E2;
+      color: var(--danger);
+    }
+
+    .modal-footer {
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      padding: 14px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* ==========================================================================
+       7. FOOTER, FLOATING MOBILE BAR & TOAST
+       ========================================================================== */
+    .site-footer {
+      background: var(--espresso);
+      color: rgba(250, 247, 242, 0.8);
+      border-top: 1px solid rgba(197, 155, 72, 0.25);
+      padding: 36px 0 24px;
+      margin-top: auto;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 28px;
+      margin-bottom: 24px;
+    }
+
+    .footer-col h4 {
+      font-family: var(--font-serif);
+      color: var(--ivory);
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+    .footer-col h4 span {
+      color: var(--gold);
+    }
+    .footer-col h5 {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .footer-col p, .footer-col li {
+      font-size: 13px;
+      line-height: 1.6;
+      list-style: none;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 16px;
+      text-align: center;
+      font-size: 12px;
+      color: rgba(250, 247, 242, 0.55);
+    }
+
+    .floating-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      z-index: 25;
+      display: none;
+    }
+    @media (max-width: 640px) {
+      .floating-bar.visible {
+        display: block;
+      }
+    }
+    .floating-bar button {
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: var(--radius-pill);
+      background: var(--espresso);
+      color: var(--ivory);
+      border: 1.5px solid var(--gold);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--espresso);
+      color: var(--ivory);
+      border: 1px solid var(--gold);
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s;
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar">
+    <strong>OFFICIAL FLORI ROBERTS GHANA</strong> • Complete Product Price List &amp; Shade Catalogue • WhatsApp Orders: <strong>+233 54 545 7879</strong>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="#" class="brand" onclick="resetFilters(); return false;">
+          <div class="brand-monogram">FR</div>
+          <div>
+            <div class="brand-title">ColorMeBeautiful<span>.gh</span></div>
+            <div class="brand-sub">Flori Roberts Cosmetics Ghana</div>
+          </div>
+        </a>
+
+        <div class="search-wrap">
+          <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            class="search-input"
+            placeholder="Search product, shade (e.g. Hazelnut, Ruby) or SKU (e.g. 30145)..."
+            oninput="handleSearch(this.value)"
+          />
+        </div>
+
+        <div class="header-actions">
+          <button type="button" class="btn btn-manage" onclick="openManagerModal()">
+            <span>Manage Catalogue</span>
+          </button>
+
+          <button type="button" class="btn btn-primary" onclick="toggleCart(true)">
+            <span>Bag</span>
+            <span id="cartCountBadge" class="badge-count">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <span class="hero-eyebrow">Official Flori Roberts Product Price List</span>
+          <h1>Luxury Beauty Crafted for <em>Women of Color.</em></h1>
+          <p>
+            Browse all 24 official Flori Roberts product lines across Skincare &amp; Body, Face &amp; Complexion, Lips, and Eyes &amp; Brows. Tap any shade swatch to inspect its SKU code, add items to your bag, and send your order directly to our WhatsApp desk.
+          </p>
+          <div class="hero-pills">
+            <span class="hero-pill"><span class="dot-green"></span> Direct WhatsApp Order (+233 54 545 7879)</span>
+            <span class="hero-pill"><span class="dot-gold"></span> Official GHC Prices &amp; SKU Codes</span>
+            <span class="hero-pill"><span class="dot-gold"></span> Spintex Pickup &amp; Accra Delivery</span>
+          </div>
+        </div>
+
+        <div class="owner-tip-card">
+          <h3>Store Owner Quick Guide</h3>
+          <p>
+            Click <strong>Manage Catalogue</strong> at the top right anytime to edit GHC prices, toggle stock status, add new products/photos, or click <strong>Download Standalone HTML File</strong> to save your updated store to share or host online.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Category & Line Filters -->
+  <section class="filter-bar">
+    <div class="container">
+      <div class="filter-top">
+        <div id="categoryTabs" class="pill-row"></div>
+        <div class="results-meta">
+          Showing <strong id="productCount">24</strong> product lines
+        </div>
+      </div>
+      <div id="subCategoryTabs" class="sub-pill-row"></div>
+    </div>
+  </section>
+
+  <!-- Main Catalogue Grid -->
+  <main class="main-section">
+    <div class="container">
+      <div id="productGrid" class="product-grid"></div>
+
+      <div id="emptyState" class="empty-state hidden">
+        <h3>No matching products or shades</h3>
+        <p>Try searching for another product name, shade (like "Hazelnut", "Sable", or "Royal Ruby"), or SKU code.</p>
+        <button type="button" class="btn btn-primary" onclick="resetFilters()">View Full Catalogue</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Floating Mobile Cart Bar -->
+  <div id="floatingMobileBar" class="floating-bar">
+    <button type="button" onclick="toggleCart(true)">
+      <span>View Shopping Bag (<span id="floatingCount">0</span>)</span>
+      <span id="floatingSubtotal" style="color: var(--gold);">GHC 0.00</span>
+    </button>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>ColorMeBeautiful<span>.gh</span></h4>
+          <p>
+            Official distributor of authentic Flori Roberts cosmetics &amp; skincare in Ghana. Tailored shades and formulas celebrating every undertone.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h5>Order &amp; Delivery</h5>
+          <ul>
+            <li>• Store Pickup: Spintex, Accra (Free)</li>
+            <li>• Accra Delivery: GHC 40.00</li>
+            <li>• Nationwide Courier: GHC 70.00</li>
+            <li>• Mobile Money (MoMo) or Cash on Pickup</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>WhatsApp Concierge &amp; Admin</h5>
+          <p style="margin-bottom: 12px;">Orders &amp; shade consultations go straight to <strong>+233 54 545 7879</strong>.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <a
+              href="https://wa.me/233545457879?text=Hello%20ColorMeBeautiful.gh!%20I%20would%20like%20help%20choosing%20my%20Flori%20Roberts%20shade."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-whatsapp"
+              style="text-decoration: none;"
+            >Chat on WhatsApp</a>
+            <button type="button" class="btn btn-gold" onclick="openManagerModal()">Manage Catalogue</button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © <span id="currentYear"></span> ColorMeBeautiful.gh — Flori Roberts Ghana. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Cart & WhatsApp Checkout Drawer -->
+  <div id="cartBackdrop" class="backdrop" onclick="toggleCart(false)"></div>
+  <aside id="cartDrawer" class="drawer" aria-label="Shopping Bag and WhatsApp Checkout">
+    <div class="drawer-header">
+      <div>
+        <h2>Your Shopping Bag</h2>
+        <p>Review items &amp; send order via WhatsApp</p>
+      </div>
+      <button type="button" class="close-btn" onclick="toggleCart(false)" aria-label="Close bag">✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <div id="emptyCartBox" class="empty-state" style="padding: 32px 16px;">
+        <h3>Your bag is empty</h3>
+        <p>Select your Flori Roberts shades and skincare favourites to build your WhatsApp order.</p>
+        <button type="button" class="btn btn-primary" onclick="toggleCart(false)">Browse Products</button>
+      </div>
+
+      <div id="cartItemsList" style="display: flex; flex-direction: column; gap: 10px;"></div>
+
+      <div id="checkoutFormCard" class="form-card hidden">
+        <h3>Delivery &amp; Contact Details</h3>
+
+        <div class="form-row-2">
+          <div class="field">
+            <label for="custName">Full Name *</label>
+            <input id="custName" type="text" placeholder="e.g. Akosua Mensah" />
+          </div>
+          <div class="field">
+            <label for="custPhone">Phone / MoMo Number *</label>
+            <input id="custPhone" type="tel" placeholder="e.g. 024 123 4567" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="deliveryOption">Delivery Method *</label>
+          <select id="deliveryOption" onchange="updateCartTotals()">
+            <option value="0" data-label="Store Pickup — Spintex, Accra (Free)">Store Pickup — Spintex, Accra (Free)</option>
+            <option value="40" data-label="Accra Delivery (GHC 40.00)" selected>Accra Delivery (GHC 40.00)</option>
+            <option value="70" data-label="Nationwide Courier (GHC 70.00)">Nationwide Courier (GHC 70.00)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="custLocation">Delivery Area, Landmark or GhanaPost GPS</label>
+          <input id="custLocation" type="text" placeholder="e.g. East Legon near A&C Mall / GD-123-4567" />
+        </div>
+
+        <div class="field">
+          <label for="custNotes">Optional Note</label>
+          <input id="custNotes" type="text" placeholder="e.g. Deliver after 2pm please" />
+        </div>
+
+        <label class="checkbox-row">
+          <input id="isSalonPartner" type="checkbox" />
+          <span><strong>Salon / Wholesale Partner Order</strong> — Flag this order for wholesale trade pricing review on WhatsApp.</span>
+        </label>
+      </div>
+    </div>
+
+    <div id="cartDrawerFooter" class="drawer-footer hidden">
+      <div class="totals-line">
+        <span>Subtotal (<span id="drawerItemCount">0</span> items)</span>
+        <strong id="drawerSubtotal">GHC 0.00</strong>
+      </div>
+      <div class="totals-line">
+        <span>Delivery Fee</span>
+        <strong id="drawerDelivery">GHC 40.00</strong>
+      </div>
+      <div class="totals-line grand">
+        <span>Total Payable</span>
+        <span id="drawerTotal">GHC 0.00</span>
+      </div>
+
+      <button type="button" class="btn btn-whatsapp" style="width: 100%; padding: 13px 18px; font-size: 14.5px;" onclick="sendOrderToWhatsApp()">
+        Send Order on WhatsApp (+233 54 545 7879)
+      </button>
+
+      <div class="drawer-secondary-actions">
+        <button type="button" onclick="copyOrderSummary()">Copy Order Text</button>
+        <button type="button" class="clear-btn" onclick="clearCart()">Clear Bag</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Built-in Catalogue Manager Modal -->
+  <div id="managerModal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Manage Product Catalogue">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h2>Catalogue &amp; Price List Manager</h2>
+          <p>Add new items, update GHC prices, edit shades/SKUs, toggle stock, or export your live site</p>
+        </div>
+        <button type="button" class="close-btn" onclick="closeManagerModal()" aria-label="Close manager">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="manager-guide">
+          <strong>How Catalogue Management Works:</strong> Any edits you make below are automatically saved in this browser. To publish your updated prices or new products for customers to see on any phone, click <strong>Download Standalone HTML File</strong> below and upload that single <code>index.html</code> file to Netlify, Vercel, or GitHub Pages (or send it directly).
+        </div>
+
+        <!-- Add New Product Form -->
+        <div class="form-card">
+          <h3>+ Add New Product to Catalogue</h3>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="newProdName">Product Name *</label>
+              <input id="newProdName" type="text" placeholder="e.g. Hydro-Rich Lipstick" />
+            </div>
+            <div class="field">
+              <label for="newProdCategory">Category *</label>
+              <select id="newProdCategory">
+                <option value="Face & Complexion">Face &amp; Complexion</option>
+                <option value="Skincare & Body">Skincare &amp; Body</option>
+                <option value="Lips">Lips</option>
+                <option value="Eyes & Brows">Eyes &amp; Brows</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="newProdSubCategory">Product Line / Sub-Category</label>
+              <input id="newProdSubCategory" type="text" placeholder="e.g. Cream to Powder or Moisturize" />
+            </div>
+            <div class="field">
+              <label for="newProdPrice">Price in GHC *</label>
+              <input id="newProdPrice" type="number" step="0.01" placeholder="e.g. 400" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="newProdShades">Shades &amp; SKUs (comma-separated, optional)</label>
+              <input id="newProdShades" type="text" placeholder="e.g. Hazelnut [30145], Mocha [30190]" />
+            </div>
+            <div class="field">
+              <label for="newProdSku">Base SKU (if no shades, optional)</label>
+              <input id="newProdSku" type="text" placeholder="e.g. 35005" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="newProdImage">Optional Photo URL (https://...)</label>
+              <input id="newProdImage" type="url" placeholder="https://example.com/product.jpg" />
+            </div>
+            <div class="field">
+              <label for="newProdDesc">Short Description</label>
+              <input id="newProdDesc" type="text" placeholder="Rich, oil-free formula tailored for melanin-rich skin." />
+            </div>
+          </div>
+
+          <div>
+            <button type="button" class="btn btn-primary" onclick="addNewProduct()">+ Add Product to Storefront</button>
+          </div>
+        </div>
+
+        <!-- Backup / Export / Import Toolbar -->
+        <div class="manager-toolbar">
+          <h3 style="font-family: var(--font-serif); font-size: 17px;">Edit Products, Prices &amp; Stock (<span id="managerCount">0</span>)</h3>
+          <div class="manager-tools-group">
+            <button type="button" class="tool-btn highlight" onclick="downloadStandaloneHTML()">
+              Download Standalone HTML File
+            </button>
+            <button type="button" class="tool-btn" onclick="exportCatalogueCSV()">Export CSV</button>
+            <button type="button" class="tool-btn" onclick="exportCatalogueJSON()">Export JSON</button>
+            <button type="button" class="tool-btn" onclick="triggerImportJSON()">Import JSON</button>
+            <input id="importJsonFile" type="file" accept=".json" class="hidden" onchange="handleImportJSON(event)" />
+            <button type="button" class="tool-btn danger" onclick="resetCatalogueToDefault()">Reset Official Price List</button>
+          </div>
+        </div>
+
+        <!-- Editable Products List -->
+        <div id="managerProductList" style="display: flex; flex-direction: column; gap: 10px;"></div>
+      </div>
+
+      <div class="modal-footer">
+        <span style="font-size: 12px; color: var(--text-muted);">Changes apply immediately to your storefront preview.</span>
+        <button type="button" class="btn btn-primary" onclick="closeManagerModal()">Done &amp; View Storefront</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast">
+    <span class="dot-gold"></span>
+    <span id="toastText">Added to bag</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. COMPLETE OFFICIAL FLORI ROBERTS GHANA PRODUCT PRICE LIST (24 LINES)
+    // =========================================================================
+    const WHATSAPP_NUMBER = '233545457879';
+    const STORAGE_KEY = 'cmb_gh_flori_roberts_catalogue_v4';
+    const CART_STORAGE_KEY = 'cmb_gh_flori_roberts_cart_v4';
+
+    const DEFAULT_PRODUCTS = [
+      // 1. MOISTURIZE
+      {
+        id: 'fr-35005',
+        sku: '35005',
+        name: 'My Everything Cream',
+        category: 'Skincare & Body',
+        subCategory: 'Moisturize',
+        price: 425.00,
+        description: 'Multi-zone hydrating treatment for face, eyes, and throat to smooth fine lines and restore lasting suppleness.',
+        inStock: true,
+        badge: 'Iconic',
+        visualGradient: 'linear-gradient(135deg, #3A2C22 0%, #8C6D53 60%, #D9BC94 100%)',
+        imageUrl: '',
+        shades: []
+      },
+      {
+        id: 'fr-37011',
+        sku: '37011',
+        name: 'Oil Free Gel Moisturizer',
+        category: 'Skincare & Body',
+        subCategory: 'Moisturize',
+        price: 385.00,
+        description: 'Weightless, non-comedogenic oil-free gel moisturizer that balances oily and combination skin without clogging pores.',
+        inStock: true,
+        badge: '',
+        visualGradient: 'linear-gradient(135deg, #2B2420 0%, #6D5B4F 60%, #CBB392 100%)',
+        imageUrl: '',
+        shades: []
+      },
+      // 2. SPF MOISTURIZER NEW
+      {
+        id: 'fr-37014',
+        sku: '37014',
+        name: 'Daily Defense APF 30 Moisturizer',
+        category: 'Skincare & Body',
+        subCategory: 'SPF Moisturizer',
+        price: 400.00,
+        description: 'Daily protective hydrator with SPF 30 that blends invisibly with zero white cast on melanin-rich skin.',
+        inStock: true,
+        badge: 'NEW',
+        visualGradient: 'linear-gradient(135deg, #3B2514 0%, #9A5B25 60%, #D9A762 100%)',
+        imageUrl: '',
+        shades: []
+      },
+      // 3. EXFOLIATE AND RENEW
+      {
+        id: 'fr-35030',
+        sku: '35030',
+        name: 'Exfoliating Facial Scrub & Primer',
+        category: 'Skincare & Body',
+        subCategory: 'Exfoliate & Renew',
+        price: 400.00,
+        description: 'Dual-action facial polish that gently buffs dull skin while smoothing texture for flawless makeup application.',
+        inStock: true,
+        badge: '',
+        visualGradient: 'linear-gradient(135deg, #261C16 0%, #785438 60%, #C9A36E 100%)',
+        imageUrl: '',
+        shades: []
+      },
+      // 4. ENLIGHTEN SKIN PERFECTING SYSTEM
+      {
+        id: 'fr-38000',
+        sku: '38000',
+        name: 'Cleansing Foam',
+        category: 'Skincare & Body',
+        subCategory: 'Enlighten Skin Perfecting System',
+        price: 285.00,
+        description: 'Creamy purifying foam cleanser that lifts impurities and supports an even, radiant complexion.',
+        inStock: true,
+        badge: '',
+        visualGradient: 'linear-gradient(135deg, #2B2420 0%, #6D5B4F 60%, #CBB392 100%)',
+        imageUrl: '',
+        shades: []
+      },
+      {
+        id: 'fr-38015',
+        sku: '38015',
+        name: 'Skin Prep',
+        category: 'Skincare & Body',
+        subCategory: 'Enlighten Skin Perfecting System',
+        price: 285.00,
+        description: 'Clarifying prep toner that refines pores and primes skin to maximize Enlighten treatment absorption.',
+        inStock: true,
+        badge: '',
+        visualGradient: 'linear-gradient(135deg, #3A2C22 0%, #8C6D53 60%, #D9BC94 100%)',
+        imageUrl: '',
+        shades: []
+      },
+      {
+        id: 'fr-38010',
+        sku: '38010',
+        name: 'Perfect Tone Super Light Moisturizer',
+        category: 'Skincare & Body',
+        subCategory: 'Enlighten Skin Perfecting System',
+        price: 445.00,
+        description: 'Featherlight daily moisturizer formulated to brighten dull tone and maintain balanced hydration.',
+        inStock: true,
+        badge: '',
+        visualGradient: 'linear-gradient(135deg, #261C16 0%, #785438 60%, #C9A36E 100%)',
+        imageUrl: '',
+        shades: []
+      },
+      {
+        id: 'fr-35000',
+        sku: '35000',
+        name: 'Perfect Tone Fade Cream',
+        category: 'Skincare & Body',
+        subCategory: 'Enlighten Skin Perfecting System',
+        price: 450.00,
+        description: 'Targeted tone-evening treatment cream that helps visibly fade dark marks and uneven discoloration.',
+        inStock: true,
+        badge: 'Bestseller',
+        visualGradient: 'linear-gradient(135deg, #332215 0%, #875D34 60%, #CFA972 100%)',
+        imageUrl: '',
+        shades: []
+      },
+      // 5. SKIN TONE CORRECTING
+      {
+        id: 'fr-35069',
+        sku: '35069',
+        name: 'Ultimate C Capsules',
+        category: 'Skincare & Body',
+        subCategory: 'Skin Tone Correcting',
+        price: 475.00,
+        description: 'Concentrated single-dose Vitamin C serum capsules to boost radiance, firm skin, and even tone.',
+        inStock: true,
+        badge: '',
+        visualGradient: 'linear-gradient(135deg, #3B2514 0%, #9A5B25 60%, #D9A762 100%)',
+        imageUrl: '',
+        shades: []
+      },
+      {
+        id: 'fr-ultimate-c-toner',
+        sku: '',
+        name: 'Ultimate-C Clarifying Toner',
+        category: 'Skincare & Body',
+        subCategory: 'Skin Tone Correcting',
+        price: 285.00,
+        description: 'Alcohol-free clarifying toner enriched with Vitamin C to refresh, tone, and brighten skin.',
+        inStock: true,
+        badge: '',
+        visualGradient: 'linear-gradient(135deg, #3B2514 0%, #9A5B25 60%, #D9A762 100%)',
+        imageUrl: '',
+        shades: []
+      },
+      {
+        id: 'fr-fresh-foaming-cleanser',
+        sku: '',
+        name: 'Fresh Foaming Cleanser',
+        category: 'Skincare & Body',
+        subCategory: 'Skin Tone Correcting',
+        price: 285.00,
+        description: 'Gentle daily foaming facial cleanser that removes makeup and excess oil without stripping moisture.',
+        inStock: true,
+        badge: '',
+        visualGradient: 'linear-gradient(135deg, #2B2420 0%, #6D5B4F 60%, #CBB392 100%)',
+        imageUrl: '',
+        shades: []
+      },
+      {
+        id: 'fr-ultimate-c-cleanser',
+        sku: '',
+        name: 'Ultimate-C Cleanser',
+        category: 'Skincare & Body',
+        subCategory: 'Skin Tone Correcting',
+        price: 285.00,
+        description: 'Revitalizing Vitamin C facial wash that purifies pores and promotes clearer, brighter skin.',
+        inStock: true,
+        badge: '',
+        visualGradient: 'linear-gradient(135deg, #3B2514 0%, #9A5B25 60%, #D9A762 100%)',
+        imageUrl: '',
+        shades: []
+      },
+      // 6. BODY TREATMENT
+      {
+        id: 'fr-37030',
+        sku: '37030',
+        name: 'Shea Nut Body Butter',
+        category: 'Skincare & Body',
+        subCategory: 'Body Treatment',
+        price: 325.00,
+        description: 'Rich African shea-infused body butter that melts into dry skin for deep, velvety softness.',
+        inStock: true,
+        badge: '',
+        visualGradient: 'linear-gradient(135deg, #332215 0%, #875D34 60%, #CFA972 100%)',
+        imageUrl: '',
+        shades: []
+      },
+      // 7. UNDER MAKEUP MAGIC
+      {
+        id: 'fr-35072',
+        sku: '35072',
+        name: 'Shine Away Oil Blotting Primer',
+        category: 'Face & Complexion',
+        subCategory: 'Under Makeup Magic',
+        price: 325.00,
+        description: 'Silky mattifying primer formulated for humid climates to control T-zone shine and grip foundation all day.',
+        inStock: true,
+        badge: 'Accra Essential',
+        visualGradient: 'linear-gradient(135deg, #1E1611 0%, #4A3E36 55%, #C59B48 100%)',
+        imageUrl: '',
+        shades: []
+      },
+      // 8. CORRECTIVE CONCEALER
+      {
+        id: 'fr-corrective-concealer',
+        sku: '',
+        name: 'Corrective Concealer',
+        category: 'Face & Complexion',
+        subCategory: 'Corrective Concealer',
+        price: 250.00,
+        description: 'Creamy, full-coverage concealer engineered to neutralize dark circles, blemishes, and hyperpigmentation.',
+        inStock: true,
+        badge: '',
+        visualGradient: 'linear-gradient(135deg, #2A1B14 0%, #6B4229 60%, #C59B48 100%)',
+        imageUrl: '',
+        shades: [
+          { name: 'Clay', sku: '10822', hex: '#9D623E' },
+          { name: 'Earth', sku: '10824', hex: '#5E3219' }
+        ]
+      },
+      // 9. BASE STROKES FOUNDATION STICK
+      {
+        id: 'fr-base-strokes-stick',
+        sku: '',
+        name: 'Base Strokes Foundation Stick',
+        category: 'Face & Complexion',
+        subCategory: 'Base Strokes Foundation Stick',
+        price: 400.00,
+        description: 'Portable multi-tasking foundation stick for buildable coverage, spot concealing, or sculpted contouring.',
+        inStock: true,
+        badge: '',
+        visualGradient: 'linear-gradient(135deg, #241712 0%, #593522 55%, #B88A4D 100%)',
+        imageUrl: '',
+        shades: [
+          { name: 'Cognac', sku: '30200', hex: '#8A4E2B' },
+          { name: 'Praline', sku: '30211', hex: '#A46A44' },
+          { name: 'Sable', sku: '30206', hex: '#7D4526' },
+          { name: 'Gazelle', sku: '30203', hex: '#B47B52' },
+          { name: 'Java', sku: '30205', hex: '#4B2512' },
+          { name: 'Toasted Almond', sku: '30209', hex: '#985E3A' },
+          { name: 'Truffle', sku: '30210', hex: '#34170B' }
+        ]
+      },
+      // 10. CREAM TO POWDER FOUNDATION
+      {
+        id: 'fr-cream-to-powder',
+        sku: '',
+        name: 'Cream to Powder Foundation',
+        category: 'Face & Complexion',
+        subCategory: 'Cream to Powder',
+        price: 400.00,
+        description: 'Iconic oil-free compact foundation that glides on like a cream and sets to a weightless, soft-matte powder finish.',
+        inStock: true,
+        badge: 'Bestseller',
+        visualGradient: 'linear-gradient(135deg, #3D2518 0%, #7C4D32 55%, #C59B48 100%)',
+        imageUrl: '',
+        shades: [
+          { name: 'Tawny/S5', sku: '30180', hex: '#B97E56' },
+          { name: 'Amber/C1', sku: '30185', hex: '#C48B61' },
+          { name: 'Tan/C2', sku: '30115', hex: '#B1754B' },
+          { name: 'Sand/C3', sku: '30105', hex: '#C9956B' },
+          { name: 'Sable/C4', sku: '30135', hex: '#884E2E' },
+          { name: 'Chestnut/C5', sku: '30125', hex: '#764024' },
+          { name: 'Russet/C6', sku: '30120', hex: '#69361D' },
+          { name: 'Hazelnut/E1', sku: '30145', hex: '#5D301B' },
+          { name: 'Carob/E2', sku: '30150', hex: '#532916' },
+          { name: 'Sepia/E3', sku: '30155', hex: '#4E2615' },
+          { name: 'Mink/E4', sku: '30160', hex: '#421F11' },
+          { name: 'Bittersweet/E5', sku: '30165', hex: '#3B1B0E' },
+          { name: 'Mocha/E6', sku: '30190', hex: '#33170C' }
+        ]
+      },
+      // 11. LUXURY OIL BLOTTING PRESSED POWDER
+      {
+        id: 'fr-luxury-oil-blotting-powder',
+        sku: '',
+        name: 'Luxury Oil Blotting Pressed Powder',
+        category: 'Face & Complexion',
+        subCategory: 'Luxury Oil Blotting Pressed Powder',
+        price: 375.00,
+        description: 'Micro-milled shine-control setting powder that absorbs oil without ashiness or flashback on deep skin tones.',
+        inStock: true,
+        badge: 'Top Rated',
+        visualGradient: 'linear-gradient(135deg, #2A1B14 0%, #6B4229 60%, #C59B48 100%)',
+        imageUrl: '',
+        shades: [
+          { name: 'Invisible', sku: '31055', hex: '#E8D6C3' },
+          { name: 'Amber (OBPP Light)', sku: '31030', hex: '#C79268' },
+          { name: 'Honey (PP Clay Med)', sku: '31051', hex: '#B47B4E' },
+          { name: 'Tawny (OBPP Lt Md)', sku: '31053', hex: '#A56A3F' },
+          { name: 'Toast (PP Cly/Md Dk)', sku: '31025', hex: '#915731' },
+          { name: 'Spice (OBPP Med)', sku: '31040', hex: '#854D2B' },
+          { name: 'Coffee (PP Erth Dk)', sku: '31045', hex: '#5E3219' },
+          { name: 'Medium (OBPP Md/Dp)', sku: '31015', hex: '#6B3A1E' },
+          { name: 'Brown (OBPP Deep)', sku: '31035', hex: '#4B2512' }
+        ]
+      },
+      // 12. MINERAL BLUSH
+      {
+        id: 'fr-mineral-blush',
+        sku: '',
+        name: 'Mineral Blush',
+        category: 'Face & Complexion',
+        subCategory: 'Mineral Blush',
+        price: 240.00,
+        description: 'Silky mineral-enriched pressed blush delivering vibrant, buildable flush for warm (W) and cool (C) undertones.',
+        inStock: true,
+        badge: '',
+        visualGradient: 'linear-gradient(135deg, #3D161E 0%, #8C2F40 60%, #C59B48 100%)',
+        imageUrl: '',
+        shades: [
+          { name: 'Papaya Punch (W)', sku: '10940', hex: '#D45B43' },
+          { name: 'Fine Wine (C)', sku: '10941', hex: '#7D2236' },
+          { name: 'Cinnamon Brandy (W)', sku: '10942', hex: '#A34832' },
+          { name: 'Spiced Cider (W)', sku: '10943', hex: '#B85A3A' },
+          { name: 'Rich Berry (C)', sku: '10944', hex: '#8F2447' }
+        ]
+      },
+      // 13. BRONZER
+      {
+        id: 'fr-bronzer',
+        sku: '',
+        name: 'Bronzer',
+        category: 'Face & Complexion',
+        subCategory: 'Bronzer',
+        price: 310.00,
+        description: 'Luminous pressed bronzing powder that warms up your complexion with a natural, sun-kissed dimensional glow.',
+        inStock: true,
+        badge: '',
+        visualGradient: 'linear-gradient(135deg, #2E1B11 0%, #87512A 60%, #C59B48 100%)',
+        imageUrl: '',
+        shades: [
+          { name: 'Medium (Clay)', sku: '11010', hex: '#9E6138' },
+          { name: 'Sand', sku: '11011', hex: '#B87C4F' },
+          { name: 'Deep Bronzette', sku: '11012', hex: '#6E3B1E' }
+        ]
+      },
+      // 14. MINERAL BASE LIP SHINE
+      {
+        id: 'fr-mineral-base-lip-shine',
+        sku: '',
+        name: 'Mineral Base Lip Shine',
+        category: 'Lips',
+        subCategory: 'Mineral Base Lip Shine',
+        price: 240.00,
+        description: 'Nourishing mineral-infused lip gloss that imparts mirror-like shine and cushioning moisture.',
+        inStock: true,
+        badge: '',
+        visualGradient: 'linear-gradient(135deg, #36121A 0%, #8C2D42 60%, #C59B48 100%)',
+        imageUrl: '',
+        shades: [
+          { name: 'Copper (W)', sku: '13143', hex: '#B35B3A' },
+          { name: 'Orchid (C)', sku: '13137', hex: '#B5487A' },
+          { name: 'Plum Berry (C)', sku: '13139', hex: '#752246' },
+          { name: 'Cookie (C)', sku: '13146', hex: '#945B47' }
+        ]
+      },
+      // 15. LUSCIOUS LIP LACQUER
+      {
+        id: 'fr-luscious-lip-lacquer',
+        sku: '',
+        name: 'Luscious Lip Lacquer',
+        category: 'Lips',
+        subCategory: 'Luscious Lip Lacquer',
+        price: 240.00,
+        description: 'Rich, non-sticky liquid lip lacquer combining intense lipstick pigment with high-gloss brilliance.',
+        inStock: true,
+        badge: '',
+        visualGradient: 'linear-gradient(135deg, #360E15 0%, #992235 60%, #C59B48 100%)',
+        imageUrl: '',
+        shades: [
+          { name: 'Bronzed Sugar (W)', sku: '12991', hex: '#9C5B3E' },
+          { name: 'Vanilla Cream (W)', sku: '12992', hex: '#C78E75' },
+          { name: 'Sparkling Rose (C)', sku: '12993', hex: '#C9657B' },
+          { name: 'Strawberry Glaze (C)', sku: '12994', hex: '#C7324E' },
+          { name: 'Rum Raisin (C)', sku: '12995', hex: '#6E2832' }
+        ]
+      },
+      // 16. LIPSTICK
+      {
+        id: 'fr-lipstick',
+        sku: '',
+        name: 'Lipstick',
+        category: 'Lips',
+        subCategory: 'Lipstick',
+        price: 290.00,
+        description: 'Creamy, full-coverage lipstick bullet saturated with rich pigments curated to flatter warm and cool undertones.',
+        inStock: true,
+        badge: 'Bestseller',
+        visualGradient: 'linear-gradient(135deg, #2E0D14 0%, #7D1D2F 60%, #C59B48 100%)',
+        imageUrl: '',
+        shades: [
+          { name: 'Black Brandy (C)', sku: '12724', hex: '#4A1822' },
+          { name: 'Bloodstone (C)', sku: '12629', hex: '#7A1624' },
+          { name: 'Forever Red (C)', sku: '12644', hex: '#B8182B' },
+          { name: 'Fierce (C)', sku: '64257', hex: '#9E1B34' },
+          { name: 'Jaguar (W)', sku: '12723', hex: '#6B2F23' },
+          { name: 'Jazz Orange', sku: '12642', hex: '#D44824' },
+          { name: 'Royal Ruby (C)', sku: '12618', hex: '#99142B' },
+          { name: 'Teak (C)', sku: '12609', hex: '#6E362B' },
+          { name: 'Va Va Violet (C)', sku: '12751', hex: '#6A1E6E' },
+          { name: 'Vintage Wine (C)', sku: '12645', hex: '#631628' },
+          { name: 'Walnut (W)', sku: '12608', hex: '#592E20' },
+          { name: 'Hot to Trot', sku: '12750', hex: '#C22756' },
+          { name: 'Peace', sku: '', hex: '#A66253' }
+        ]
+      },
+      // 17. WATERPROOF AUTOMATIC LIP PENCIL
+      {
+        id: 'fr-waterproof-auto-lip-pencil',
+        sku: '',
+        name: 'Waterproof Automatic Lip Pencil',
+        category: 'Lips',
+        subCategory: 'Waterproof Automatic Lip Pencil',
+        price: 240.00,
+        description: 'Smudge-proof, twist-up waterproof lip liner that defines lip contours and prevents feathering all day.',
+        inStock: true,
+        badge: '',
+        visualGradient: 'linear-gradient(135deg, #2B1216 0%, #6E232E 60%, #C59B48 100%)',
+        imageUrl: '',
+        shades: [
+          { name: 'Chestnut (W)', sku: '13026', hex: '#633022' },
+          { name: 'Intense Berry (C)', sku: '13025', hex: '#781E38' }
+        ]
+      },
+      // 18. DREAM LINE LIP PENCIL
+      {
+        id: 'fr-dream-line-lip-pencil',
+        sku: '',
+        name: 'Dream Line Lip Pencil',
+        category: 'Lips',
+        subCategory: 'Dream Line Lip Pencil',
+        price: 240.00,
+        description: 'Smooth, richly pigmented sharpenable lip pencil for crisp shaping and long-lasting lipstick wear.',
+        inStock: true,
+        badge: '',
+        visualGradient: 'linear-gradient(135deg, #2E1117 0%, #822436 60%, #C59B48 100%)',
+        imageUrl: '',
+        shades: [
+          { name: 'Orange Surge (W)', sku: '13031', hex: '#D14B28' },
+          { name: 'Cherry Bomb (C)', sku: '13032', hex: '#A81930' },
+          { name: 'Cut Ruby (C)', sku: '13033', hex: '#8F162B' },
+          { name: 'Royal Flush (C)', sku: '13034', hex: '#9E284B' },
+          { name: 'Rich Cocoa (W)', sku: '13035', hex: '#4F271B' }
+        ]
+      },
+      // 19. CROWN JEWELS LIQUID EYESHADOW
+      {
+        id: 'fr-crown-jewels-eyeshadow',
+        sku: '',
+        name: 'Crown Jewels Liquid Eyeshadow',
+        category: 'Eyes & Brows',
+        subCategory: 'Crown Jewels Liquid Eyeshadow',
+        price: 260.00,
+        description: 'Luminous jewel-toned liquid foil eyeshadow that glides smoothly over lids and locks in crease-free brilliance.',
+        inStock: true,
+        badge: '',
+        visualGradient: 'linear-gradient(135deg, #241911 0%, #8C622B 55%, #D9B36C 100%)',
+        imageUrl: '',
+        shades: [
+          { name: 'Diamond (C)', sku: '11301', hex: '#E3DFD7' },
+          { name: 'Amethyst (C)', sku: '11302', hex: '#7A428C' },
+          { name: 'Topaz (C)', sku: '11303', hex: '#B88B4A' },
+          { name: 'Amber (W)', sku: '11304', hex: '#C77B30' },
+          { name: 'Fire Opal (W)', sku: '11305', hex: '#C94A28' },
+          { name: 'Tigers Eye (W)', sku: '11306', hex: '#8C5832' },
+          { name: 'Gold (W)', sku: '11307', hex: '#D4AF37' },
+          { name: 'Jade (W)', sku: '11308', hex: '#2E7D5B' },
+          { name: 'Ruby (C)', sku: '11309', hex: '#9E1B32' }
+        ]
+      },
+      // 20. WATERPROOF AUTOMATIC EYE PENCIL
+      {
+        id: 'fr-12323',
+        sku: '12323',
+        name: 'Waterproof Automatic Eye Pencil',
+        category: 'Eyes & Brows',
+        subCategory: 'Waterproof Automatic Eye Pencil',
+        price: 230.00,
+        description: 'Ultra-creamy retractable waterproof eyeliner that glides without tugging and sets to smudge-proof intensity.',
+        inStock: true,
+        badge: '',
+        visualGradient: 'linear-gradient(135deg, #141211 0%, #332D29 60%, #C59B48 100%)',
+        imageUrl: '',
+        shades: [
+          { name: 'Black Magic', sku: '12323', hex: '#141414' }
+        ]
+      },
+      // 21. WATERPROOF PERFECT BROW PENCIL
+      {
+        id: 'fr-12045-brow',
+        sku: '12045',
+        name: 'Waterproof Perfect Brow Pencil',
+        category: 'Eyes & Brows',
+        subCategory: 'Waterproof Perfect Brow Pencil',
+        price: 230.00,
+        description: 'Water-resistant brow pencil designed to sculpt, fill, and define natural hair-like strokes that last all day.',
+        inStock: true,
+        badge: '',
+        visualGradient: 'linear-gradient(135deg, #1E1611 0%, #4A3325 60%, #C59B48 100%)',
+        imageUrl: '',
+        shades: [
+          { name: 'Dark Brown', sku: '12045', hex: '#3B2316' }
+        ]
+      },
+      // 22. BROW GEL NEW
+      {
+        id: 'fr-brow-gel',
+        sku: '',
+        name: 'Brow Gel',
+        category: 'Eyes & Brows',
+        subCategory: 'Brow Gel',
+        price: 280.00,
+        description: 'Lightweight, flake-free brow gel that tames, lifts, and locks brow hairs into place with natural fullness.',
+        inStock: true,
+        badge: 'NEW',
+        visualGradient: 'linear-gradient(135deg, #1E1611 0%, #523929 60%, #C59B48 100%)',
+        imageUrl: '',
+        shades: [
+          { name: 'Clear', sku: '12060', hex: '#E8E2D9' },
+          { name: 'Dark Brown', sku: '12045', hex: '#3B2316' }
+        ]
+      },
+      // 23. LUV YOUR LASHES MASCARA NEW
+      {
+        id: 'fr-12030',
+        sku: '12030',
+        name: 'Luv Your Lashes Mascara',
+        category: 'Eyes & Brows',
+        subCategory: 'Luv Your Lashes Mascara',
+        price: 225.00,
+        description: 'Rich carbon-black mascara engineered to lift, separate, and lengthen lashes without clumping or flaking.',
+        inStock: true,
+        badge: 'NEW',
+        visualGradient: 'linear-gradient(135deg, #141211 0%, #2E2723 60%, #C59B48 100%)',
+        imageUrl: '',
+        shades: [
+          { name: 'Black', sku: '12030', hex: '#111111' }
+        ]
+      },
+      // 24. EYESHADOW PALETTES NEW
+      {
+        id: 'fr-eyeshadow-palettes',
+        sku: '',
+        name: 'Eyeshadow Palettes',
+        category: 'Eyes & Brows',
+        subCategory: 'Eyeshadow Palettes',
+        price: 375.00,
+        description: 'Highly pigmented, velvety eyeshadow palettes featuring coordinated matte transition shades and luminous shimmers.',
+        inStock: true,
+        badge: 'NEW',
+        visualGradient: 'linear-gradient(135deg, #291811 0%, #7D492A 55%, #C59B48 100%)',
+        imageUrl: '',
+        shades: [
+          { name: 'Caramel Rush', sku: '11402', hex: '#9E5C34' },
+          { name: "Sky's The Limit", sku: '11431', hex: '#4A6B8C' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    let products = [];
+    let cart = [];
+    let activeCategory = 'All';
+    let activeSubCategory = 'All Lines';
+    let searchQuery = '';
+    let selectedShadeMap = {};
+
+    const CATEGORIES = [
+      'All',
+      'Face & Complexion',
+      'Skincare & Body',
+      'Lips',
+      'Eyes & Brows'
+    ];
+
+    // =========================================================================
+    // 3. INITIALIZATION & STORAGE
+    // =========================================================================
+    function initApp() {
+      const yearEl = document.getElementById('currentYear');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        const parsed = saved ? JSON.parse(saved) : null;
+        products = Array.isArray(parsed) && parsed.length > 0 ? parsed : cloneData(DEFAULT_PRODUCTS);
+      } catch (e) {
+        products = cloneData(DEFAULT_PRODUCTS);
+      }
+
+      products.forEach((p) => {
+        if (p.shades && p.shades.length > 0 && selectedShadeMap[p.id] === undefined) {
+          selectedShadeMap[p.id] = 0;
+        }
+      });
+
+      try {
+        const savedCart = localStorage.getItem(CART_STORAGE_KEY);
+        const parsedCart = savedCart ? JSON.parse(savedCart) : null;
+        cart = Array.isArray(parsedCart) ? parsedCart : [];
+      } catch (e) {
+        cart = [];
+      }
+
+      renderCategoryTabs();
+      renderSubCategoryTabs();
+      renderProducts();
+      renderCart();
+    }
+
+    function cloneData(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function formatGHC(amount) {
+      return 'GHC ' + Number(amount || 0).toLocaleString('en-US', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function saveProducts() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+      } catch (e) {}
+    }
+
+    function saveCart() {
+      try {
+        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 4. CATALOGUE FILTERING & RENDERING
+    // =========================================================================
+    function renderCategoryTabs() {
+      const container = document.getElementById('categoryTabs');
+      container.innerHTML = CATEGORIES.map((cat) => {
+        const activeClass = activeCategory === cat ? 'active' : '';
+        return `<button type="button" class="cat-pill ${activeClass}" onclick="selectCategory('${escapeAttr(cat)}')">${escapeHtml(cat)}</button>`;
+      }).join('');
+    }
+
+    function renderSubCategoryTabs() {
+      const container = document.getElementById('subCategoryTabs');
+      const relevant = activeCategory === 'All'
+        ? products
+        : products.filter((p) => p.category === activeCategory);
+
+      const subLines = ['All Lines'];
+      relevant.forEach((p) => {
+        if (p.subCategory && !subLines.includes(p.subCategory)) {
+          subLines.push(p.subCategory);
+        }
+      });
+
+      if (subLines.length <= 2) {
+        container.classList.add('hidden');
+        return;
+      }
+
+      container.classList.remove('hidden');
+      container.innerHTML = subLines.map((sub) => {
+        const activeClass = activeSubCategory === sub ? 'active' : '';
+        return `<button type="button" class="sub-pill ${activeClass}" onclick="selectSubCategory('${escapeAttr(sub)}')">${escapeHtml(sub)}</button>`;
+      }).join('');
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      activeSubCategory = 'All Lines';
+      renderCategoryTabs();
+      renderSubCategoryTabs();
+      renderProducts();
+    }
+
+    function selectSubCategory(sub) {
+      activeSubCategory = sub;
+      renderSubCategoryTabs();
+      renderProducts();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      renderProducts();
+    }
+
+    function resetFilters() {
+      activeCategory = 'All';
+      activeSubCategory = 'All Lines';
+      searchQuery = '';
+      const input = document.getElementById('searchInput');
+      if (input) input.value = '';
+      renderCategoryTabs();
+      renderSubCategoryTabs();
+      renderProducts();
+    }
+
+    function selectProductShade(productId, idx) {
+      selectedShadeMap[productId] = idx;
+      renderProducts();
+    }
+
+    function getActiveSku(product, activeShade) {
+      if (activeShade && activeShade.sku) return activeShade.sku;
+      if (product && product.sku) return product.sku;
+      return '';
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      const emptyState = document.getElementById('emptyState');
+      const countEl = document.getElementById('productCount');
+
+      const filtered = products.filter((p) => {
+        if (activeCategory !== 'All' && p.category !== activeCategory) return false;
+        if (activeSubCategory !== 'All Lines' && p.subCategory !== activeSubCategory) return false;
+        if (!searchQuery) return true;
+
+        const inName = p.name.toLowerCase().includes(searchQuery);
+        const inSub = (p.subCategory || '').toLowerCase().includes(searchQuery);
+        const inDesc = (p.description || '').toLowerCase().includes(searchQuery);
+        const inSku = (p.sku || '').toLowerCase().includes(searchQuery);
+        const inShade = (p.shades || []).some(
+          (s) => s.name.toLowerCase().includes(searchQuery) || (s.sku || '').toLowerCase().includes(searchQuery)
+        );
+        return inName || inSub || inDesc || inSku || inShade;
+      });
+
+      countEl.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      grid.innerHTML = filtered.map((product) => {
+        const hasShades = Array.isArray(product.shades) && product.shades.length > 0;
+        const activeIdx = hasShades ? (selectedShadeMap[product.id] ?? 0) : -1;
+        const activeShade = hasShades ? (product.shades[activeIdx] || product.shades[0]) : null;
+        const activeSku = getActiveSku(product, activeShade);
+
+        const visualHtml = product.imageUrl
+          ? `<img class="card-visual-img" src="${escapeHtml(product.imageUrl)}" alt="${escapeHtml(product.name)}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+             <div class="card-visual" style="display:none; background:${product.visualGradient || '#2B2420'};">
+               <div class="visual-top"><span class="visual-line">${escapeHtml(product.subCategory || product.category)}</span></div>
+               <div class="visual-center"><div class="visual-title">${escapeHtml(product.name)}</div></div>
+             </div>`
+          : `<div class="card-visual" style="background:${product.visualGradient || 'linear-gradient(135deg, #1E1611 0%, #593A27 100%)'};">
+               <div class="visual-top">
+                 <span class="visual-line">${escapeHtml(product.subCategory || product.category)}</span>
+                 <div class="visual-badges">
+                   ${activeSku ? `<span class="sku-pill">#${escapeHtml(activeSku)}</span>` : ''}
+                   ${product.badge ? `<span class="tag-pill">${escapeHtml(product.badge)}</span>` : ''}
+                 </div>
+               </div>
+               <div class="visual-center">
+                 <div class="visual-title">${escapeHtml(product.name)}</div>
+               </div>
+               <div class="visual-bottom">
+                 <span>${escapeHtml(product.category)}</span>
+                 ${
+                   activeShade
+                     ? `<span class="active-shade-chip">
+                          <span class="swatch-dot" style="background:${activeShade.hex};"></span>
+                          <span>${escapeHtml(activeShade.name)}</span>
+                        </span>`
+                     : `<span style="color:var(--gold); font-weight:600;">Standard Formula</span>`
+                 }
+               </div>
+             </div>`;
+
+        const shadeSelectorHtml = hasShades
+          ? `<div class="shade-section">
+               <div class="shade-header">
+                 <span class="shade-label">Shade:</span>
+                 <span class="shade-value">
+                   ${escapeHtml(activeShade.name)}
+                   ${activeShade.sku ? `<span class="shade-sku-inline">[${escapeHtml(activeShade.sku)}]</span>` : ''}
+                 </span>
+               </div>
+               <div class="swatch-grid">
+                 ${product.shades.map((s, idx) => `
+                   <button
+                     type="button"
+                     class="swatch-btn ${idx === activeIdx ? 'selected' : ''}"
+                     style="background-color:${s.hex};"
+                     title="${escapeHtml(s.name)}${s.sku ? ' [' + s.sku + ']' : ''}"
+                     aria-label="Select shade ${escapeHtml(s.name)}"
+                     onclick="selectProductShade('${escapeAttr(product.id)}', ${idx})"
+                   ></button>
+                 `).join('')}
+               </div>
+             </div>`
+          : `<div class="shade-section">
+               <div class="shade-header" style="margin-bottom:0;">
+                 <span class="shade-label">Product SKU:</span>
+                 <span class="shade-value" style="font-family:monospace;">${activeSku ? '[' + escapeHtml(activeSku) + ']' : 'Standard'}</span>
+               </div>
+             </div>`;
+
+        return `
+          <article class="product-card ${!product.inStock ? 'sold-out' : ''}">
+            ${visualHtml}
+            <div class="card-body">
+              <div>
+                <div class="card-title-row">
+                  <h3 class="card-title">${escapeHtml(product.name)}</h3>
+                  ${!product.inStock ? '<span class="sold-out-badge">Sold Out</span>' : ''}
+                </div>
+                <p class="card-desc">${escapeHtml(product.description)}</p>
+                ${shadeSelectorHtml}
+              </div>
+
+              <div class="card-footer">
+                <div>
+                  <span class="price-label">Official Price</span>
+                  <span class="price-amount">${formatGHC(product.price)}</span>
+                </div>
+                <button
+                  type="button"
+                  class="btn-add"
+                  ${!product.inStock ? 'disabled' : ''}
+                  onclick="addToCart('${escapeAttr(product.id)}', 1)"
+                >
+                  <span>${product.inStock ? '+ Add to Bag' : 'Out of Stock'}</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 5. SHOPPING BAG & WHATSAPP CHECKOUT
+    // =========================================================================
+    function addToCart(productId, qty) {
+      const product = products.find((p) => p.id === productId);
+      if (!product || !product.inStock) return;
+
+      const hasShades = Array.isArray(product.shades) && product.shades.length > 0;
+      const idx = hasShades ? (selectedShadeMap[product.id] ?? 0) : -1;
+      const shade = hasShades ? product.shades[idx] : null;
+      const variantName = shade ? shade.name : 'Standard';
+      const variantHex = shade ? shade.hex : null;
+      const sku = getActiveSku(product, shade);
+
+      const key = `${product.id}::${variantName}::${sku}`;
+      const existing = cart.find((item) => item.key === key);
+
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        cart.push({
+          key,
+          productId: product.id,
+          name: product.name,
+          variant: variantName,
+          variantHex,
+          sku,
+          price: Number(product.price),
+          qty
+        });
+      }
+
+      saveCart();
+      renderCart();
+      showToast(`Added ${product.name}${shade ? ' (' + variantName + ')' : ''} to bag`);
+    }
+
+    function updateCartQty(key, delta) {
+      const idx = cart.findIndex((i) => i.key === key);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      saveCart();
+      renderCart();
+    }
+
+    function removeCartItem(key) {
+      cart = cart.filter((i) => i.key !== key);
+      saveCart();
+      renderCart();
+    }
+
+    function clearCart() {
+      cart = [];
+      saveCart();
+      renderCart();
+      showToast('Shopping bag cleared');
+    }
+
+    function toggleCart(open) {
+      const drawer = document.getElementById('cartDrawer');
+      const backdrop = document.getElementById('cartBackdrop');
+      if (open) {
+        backdrop.classList.add('open');
+        drawer.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      } else {
+        drawer.classList.remove('open');
+        backdrop.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    }
+
+    function getCartSubtotal() {
+      return cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+    }
+
+    function getTotalItems() {
+      return cart.reduce((sum, item) => sum + item.qty, 0);
+    }
+
+    function renderCart() {
+      const totalItems = getTotalItems();
+      const subtotal = getCartSubtotal();
+
+      document.getElementById('cartCountBadge').textContent = totalItems;
+      document.getElementById('floatingCount').textContent = totalItems;
+      document.getElementById('floatingSubtotal').textContent = formatGHC(subtotal);
+
+      const floatingBar = document.getElementById('floatingMobileBar');
+      const emptyBox = document.getElementById('emptyCartBox');
+      const listEl = document.getElementById('cartItemsList');
+      const formEl = document.getElementById('checkoutFormCard');
+      const footerEl = document.getElementById('cartDrawerFooter');
+
+      if (cart.length === 0) {
+        floatingBar.classList.remove('visible');
+        emptyBox.classList.remove('hidden');
+        listEl.innerHTML = '';
+        formEl.classList.add('hidden');
+        footerEl.classList.add('hidden');
+        return;
+      }
+
+      floatingBar.classList.add('visible');
+      emptyBox.classList.add('hidden');
+      formEl.classList.remove('hidden');
+      footerEl.classList.remove('hidden');
+
+      listEl.innerHTML = cart.map((item) => `
+        <div class="cart-item">
+          <div class="cart-item-info">
+            <div class="cart-item-title">
+              ${escapeHtml(item.name)}
+              ${item.sku ? `<span class="shade-sku-inline">[${escapeHtml(item.sku)}]</span>` : ''}
+            </div>
+            <div class="cart-item-meta">
+              ${item.variantHex ? `<span style="width:10px;height:10px;border-radius:50%;background:${item.variantHex};border:1px solid rgba(0,0,0,0.2);display:inline-block;"></span>` : ''}
+              <span>${escapeHtml(item.variant)}</span>
+            </div>
+            <div class="cart-item-price">${formatGHC(item.price * item.qty)} (${formatGHC(item.price)} each)</div>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:6px;">
+            <div class="qty-stepper">
+              <button type="button" onclick="updateCartQty('${escapeAttr(item.key)}', -1)" aria-label="Decrease">−</button>
+              <span>${item.qty}</span>
+              <button type="button" onclick="updateCartQty('${escapeAttr(item.key)}', 1)" aria-label="Increase">+</button>
+            </div>
+            <button type="button" onclick="removeCartItem('${escapeAttr(item.key)}')" title="Remove" style="color:var(--text-muted); padding:4px;">✕</button>
+          </div>
+        </div>
+      `).join('');
+
+      updateCartTotals();
+    }
+
+    function updateCartTotals() {
+      const totalItems = getTotalItems();
+      const subtotal = getCartSubtotal();
+      const delivSelect = document.getElementById('deliveryOption');
+      const delivFee = delivSelect ? Number(delivSelect.value) : 0;
+      const netTotal = subtotal + delivFee;
+
+      document.getElementById('drawerItemCount').textContent = totalItems;
+      document.getElementById('drawerSubtotal').textContent = formatGHC(subtotal);
+      document.getElementById('drawerDelivery').textContent = delivFee === 0 ? 'Free' : formatGHC(delivFee);
+      document.getElementById('drawerTotal').textContent = formatGHC(netTotal);
+    }
+
+    function buildWhatsAppMessage() {
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const delivSelect = document.getElementById('deliveryOption');
+      const delivOpt = delivSelect.options[delivSelect.selectedIndex];
+      const delivLabel = delivOpt.getAttribute('data-label') || delivOpt.text;
+      const delivFee = Number(delivSelect.value);
+      const location = document.getElementById('custLocation').value.trim();
+      const notes = document.getElementById('custNotes').value.trim();
+      const isSalon = document.getElementById('isSalonPartner').checked;
+
+      const totalItems = getTotalItems();
+      const subtotal = getCartSubtotal();
+      const netTotal = subtotal + delivFee;
+      const ref = 'CMB-FR-' + Math.floor(1000 + Math.random() * 9000);
+
+      const lines = cart.map((item, i) => {
+        const shadePart = item.variant !== 'Standard' ? ` (${item.variant})` : '';
+        const skuPart = item.sku ? ` [SKU: ${item.sku}]` : '';
+        return `${i + 1}. *${item.name}*${shadePart}${skuPart} — ${item.qty} × ${formatGHC(item.price)} = *${formatGHC(item.price * item.qty)}*`;
+      }).join('\n');
+
+      let msg = `✨ *ColorMeBeautiful.gh — Flori Roberts Order* ✨\n`;
+      msg += `*Order Ref:* #${ref}\n`;
+      if (isSalon) msg += `*Account Type:* Salon / Wholesale Partner Inquiry\n`;
+      msg += `----------------------------------\n`;
+      msg += `*Customer:* ${name}\n`;
+      msg += `*Phone:* ${phone}\n`;
+      msg += `*Delivery:* ${delivLabel}\n`;
+      if (location) msg += `*Address / Landmark:* ${location}\n`;
+      if (notes) msg += `*Notes:* ${notes}\n`;
+      msg += `----------------------------------\n`;
+      msg += `*ORDER ITEMS (${totalItems} units):*\n${lines}\n`;
+      msg += `----------------------------------\n`;
+      msg += `*Subtotal:* ${formatGHC(subtotal)}\n`;
+      msg += `*Delivery Fee:* ${delivFee === 0 ? 'Free' : formatGHC(delivFee)}\n`;
+      msg += `*TOTAL PAYABLE:* *${formatGHC(netTotal)}*\n\n`;
+      msg += `Please confirm stock availability and share Mobile Money / payment details. Thank you!`;
+      return msg;
+    }
+
+    function sendOrderToWhatsApp() {
+      if (cart.length === 0) {
+        showToast('Your shopping bag is empty');
+        return;
+      }
+      const nameInput = document.getElementById('custName');
+      const phoneInput = document.getElementById('custPhone');
+
+      if (!nameInput.value.trim()) {
+        nameInput.focus();
+        showToast('Please enter your Full Name');
+        return;
+      }
+      if (!phoneInput.value.trim()) {
+        phoneInput.focus();
+        showToast('Please enter your Phone / MoMo Number');
+        return;
+      }
+
+      const text = buildWhatsAppMessage();
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function copyOrderSummary() {
+      if (cart.length === 0) return;
+      const text = buildWhatsAppMessage();
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Order text copied to clipboard!');
+      } catch (e) {
+        showToast('Could not copy text');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // 6. CATALOGUE MANAGER (ADD, EDIT, STOCK, EXPORT CSV/JSON & STANDALONE HTML)
+    // =========================================================================
+    function openManagerModal() {
+      renderManagerList();
+      document.getElementById('managerModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeManagerModal() {
+      document.getElementById('managerModal').classList.remove('open');
+      document.body.style.overflow = '';
+      renderSubCategoryTabs();
+      renderProducts();
+    }
+
+    function renderManagerList() {
+      document.getElementById('managerCount').textContent = products.length;
+      const container = document.getElementById('managerProductList');
+
+      container.innerHTML = products.map((p) => {
+        const shadesSummary = Array.isArray(p.shades) && p.shades.length > 0
+          ? 'Shades: ' + p.shades.map((s) => `${s.name}${s.sku ? ' [' + s.sku + ']' : ''}`).join(', ')
+          : 'Single formula item';
+
+        return `
+          <div class="manager-row">
+            <div class="manager-row-info">
+              <div class="manager-row-title">
+                <span>${escapeHtml(p.name)}</span>
+                ${p.sku ? `<span class="sku-pill" style="background:var(--espresso);">#${escapeHtml(p.sku)}</span>` : ''}
+                <span style="font-size:11px; padding:2px 8px; border-radius:999px; background:var(--sand); color:var(--text-muted);">${escapeHtml(p.category)} • ${escapeHtml(p.subCategory || '')}</span>
+              </div>
+              <div class="manager-row-sub">${escapeHtml(shadesSummary)}</div>
+            </div>
+
+            <div class="manager-row-controls">
+              <label class="price-edit-box">
+                <span>GHC</span>
+                <input
+                  type="number"
+                  step="0.01"
+                  value="${p.price}"
+                  onchange="updateProductPrice('${escapeAttr(p.id)}', this.value)"
+                />
+              </label>
+
+              <button
+                type="button"
+                class="stock-toggle ${p.inStock ? 'in' : 'out'}"
+                onclick="toggleProductStock('${escapeAttr(p.id)}')"
+              >
+                ${p.inStock ? 'In Stock' : 'Out of Stock'}
+              </button>
+
+              <button
+                type="button"
+                class="tool-btn"
+                onclick="editProductShadesPrompt('${escapeAttr(p.id)}')"
+                title="Edit shades or image URL"
+              >Edit Details</button>
+
+              <button
+                type="button"
+                class="tool-btn danger"
+                onclick="deleteProduct('${escapeAttr(p.id)}')"
+                title="Delete product"
+              >Delete</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateProductPrice(id, val) {
+      const prod = products.find((p) => p.id === id);
+      if (!prod) return;
+      prod.price = Math.max(0, Number(val) || 0);
+      saveProducts();
+      showToast(`Updated ${prod.name} to ${formatGHC(prod.price)}`);
+    }
+
+    function toggleProductStock(id) {
+      const prod = products.find((p) => p.id === id);
+      if (!prod) return;
+      prod.inStock = !prod.inStock;
+      saveProducts();
+      renderManagerList();
+      showToast(`${prod.name}: ${prod.inStock ? 'In Stock' : 'Out of Stock'}`);
+    }
+
+    function deleteProduct(id) {
+      products = products.filter((p) => p.id !== id);
+      saveProducts();
+      renderManagerList();
+      showToast('Product removed');
+    }
+
+    function parseShadesString(rawStr, existingShades) {
+      const palette = ['#9D623E', '#764024', '#4A2414', '#8F5642', '#7A243B', '#B56338', '#C9956B', '#5E3219'];
+      if (!rawStr.trim()) return [];
+      return rawStr.split(',').map((token, idx) => {
+        const cleaned = token.trim();
+        const match = cleaned.match(/^(.*?)\s*\[([^\]]+)\]\s*$/);
+        const name = match ? match[1].trim() : cleaned;
+        const sku = match ? match[2].trim() : '';
+        const prev = (existingShades || []).find((s) => s.name.toLowerCase() === name.toLowerCase());
+        return {
+          name,
+          sku,
+          hex: prev ? prev.hex : palette[idx % palette.length]
+        };
+      }).filter((s) => s.name);
+    }
+
+    function editProductShadesPrompt(id) {
+      const prod = products.find((p) => p.id === id);
+      if (!prod) return;
+
+      // Inline drawer/panel expansion inside manager row
+      const existingEditor = document.getElementById('inline-editor-' + id);
+      if (existingEditor) {
+        existingEditor.remove();
+        return;
+      }
+
+      const shadesText = (prod.shades || []).map((s) => s.sku ? `${s.name} [${s.sku}]` : s.name).join(', ');
+      const rows = document.querySelectorAll('.manager-row');
+      rows.forEach((row) => {
+        if (row.innerHTML.includes(`'${id}'`)) {
+          const panel = document.createElement('div');
+          panel.id = 'inline-editor-' + id;
+          panel.style.cssText = 'width:100%; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border); display:grid; grid-template-columns: 1fr 1fr; gap:8px;';
+          panel.innerHTML = `
+            <div class="field">
+              <label>Product Name</label>
+              <input id="edit-name-${id}" type="text" value="${escapeHtml(prod.name)}" />
+            </div>
+            <div class="field">
+              <label>Image URL (optional)</label>
+              <input id="edit-img-${id}" type="url" value="${escapeHtml(prod.imageUrl || '')}" placeholder="https://..." />
+            </div>
+            <div class="field" style="grid-column: 1 / -1;">
+              <label>Shades &amp; SKUs (e.g. Hazelnut [30145], Mocha [30190])</label>
+              <input id="edit-shades-${id}" type="text" value="${escapeHtml(shadesText)}" />
+            </div>
+            <div style="grid-column: 1 / -1; display:flex; gap:8px;">
+              <button type="button" class="btn btn-primary" style="padding:7px 14px; font-size:12px;" onclick="saveInlineEdit('${escapeAttr(id)}')">Save Changes</button>
+              <button type="button" class="tool-btn" onclick="document.getElementById('inline-editor-${id}').remove()">Cancel</button>
+            </div>
+          `;
+          row.appendChild(panel);
+        }
+      });
+    }
+
+    function saveInlineEdit(id) {
+      const prod = products.find((p) => p.id === id);
+      if (!prod) return;
+      const newName = document.getElementById('edit-name-' + id).value.trim();
+      const newImg = document.getElementById('edit-img-' + id).value.trim();
+      const newShadesRaw = document.getElementById('edit-shades-' + id).value;
+
+      if (newName) prod.name = newName;
+      prod.imageUrl = newImg;
+      prod.shades = parseShadesString(newShadesRaw, prod.shades);
+      if (prod.shades.length > 0) selectedShadeMap[prod.id] = 0;
+
+      saveProducts();
+      renderManagerList();
+      showToast(`Saved updates for ${prod.name}`);
+    }
+
+    function addNewProduct() {
+      const name = document.getElementById('newProdName').value.trim();
+      const category = document.getElementById('newProdCategory').value;
+      const subCategory = document.getElementById('newProdSubCategory').value.trim() || category;
+      const price = Number(document.getElementById('newProdPrice').value);
+      const shadesRaw = document.getElementById('newProdShades').value;
+      const sku = document.getElementById('newProdSku').value.trim();
+      const imageUrl = document.getElementById('newProdImage').value.trim();
+      const description = document.getElementById('newProdDesc').value.trim();
+
+      if (!name || !price) {
+        showToast('Please enter Product Name and Price in GHC');
+        return;
+      }
+
+      const shades = parseShadesString(shadesRaw, []);
+      const newId = 'fr-custom-' + Date.now();
+
+      products.unshift({
+        id: newId,
+        sku,
+        name,
+        category,
+        subCategory,
+        price,
+        description: description || 'Authentic Flori Roberts cosmetics curated for melanin-rich skin.',
+        inStock: true,
+        badge: 'NEW',
+        visualGradient: 'linear-gradient(135deg, #241712 0%, #6D4228 55%, #C59B48 100%)',
+        imageUrl,
+        shades
+      });
+
+      if (shades.length > 0) selectedShadeMap[newId] = 0;
+
+      document.getElementById('newProdName').value = '';
+      document.getElementById('newProdSubCategory').value = '';
+      document.getElementById('newProdPrice').value = '';
+      document.getElementById('newProdShades').value = '';
+      document.getElementById('newProdSku').value = '';
+      document.getElementById('newProdImage').value = '';
+      document.getElementById('newProdDesc').value = '';
+
+      saveProducts();
+      renderManagerList();
+      showToast(`Added "${name}" to catalogue!`);
+    }
+
+    function resetCatalogueToDefault() {
+      products = cloneData(DEFAULT_PRODUCTS);
+      products.forEach((p) => {
+        if (p.shades && p.shades.length > 0) selectedShadeMap[p.id] = 0;
+      });
+      saveProducts();
+      renderManagerList();
+      showToast('Restored official 24-line Flori Roberts price list');
+    }
+
+    function exportCatalogueJSON() {
+      downloadFile(JSON.stringify(products, null, 2), 'flori-roberts-ghana-catalogue.json', 'application/json');
+      showToast('Exported JSON backup');
+    }
+
+    function exportCatalogueCSV() {
+      const rows = [['ID', 'Category', 'Product Line', 'Product Name', 'Price (GHC)', 'In Stock', 'Shades & SKUs']];
+      products.forEach((p) => {
+        const shadesStr = (p.shades && p.shades.length > 0)
+          ? p.shades.map((s) => `${s.name}${s.sku ? ' [' + s.sku + ']' : ''}`).join(' | ')
+          : (p.sku ? `[${p.sku}]` : 'Standard');
+        rows.push([
+          p.id,
+          p.category,
+          p.subCategory || '',
+          p.name,
+          Number(p.price).toFixed(2),
+          p.inStock ? 'Yes' : 'No',
+          shadesStr
+        ]);
+      });
+      const csv = rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      downloadFile(csv, 'flori-roberts-ghana-pricelist.csv', 'text/csv');
+      showToast('Exported Excel/CSV price list');
+    }
+
+    function triggerImportJSON() {
+      document.getElementById('importJsonFile').click();
+    }
+
+    function handleImportJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (Array.isArray(imported) && imported.length > 0) {
+            products = imported;
+            saveProducts();
+            renderManagerList();
+            showToast(`Imported ${imported.length} products successfully!`);
+          } else {
+            showToast('Invalid JSON catalogue file');
+          }
+        } catch (err) {
+          showToast('Error reading JSON file');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    // Bakes current products array into a downloadable standalone index.html file
+    function downloadStandaloneHTML() {
+      const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const serializedProducts = JSON.stringify(products, null, 2);
+      const updatedHtml = fullHtml.replace(
+        /const DEFAULT_PRODUCTS = \[[\s\S]*?\n    \];/,
+        `const DEFAULT_PRODUCTS = ${serializedProducts};`
+      );
+      downloadFile(updatedHtml, 'index.html', 'text/html');
+      showToast('Downloaded updated standalone index.html!');
+    }
+
+    function downloadFile(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // =========================================================================
+    // 7. TOAST & ESCAPING UTILITIES
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2600);
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+
+    // Run immediately on load
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
